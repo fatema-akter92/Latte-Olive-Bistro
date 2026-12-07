@@ -79,22 +79,6 @@ export default function LoginPage() {
             </button>
           </form>
 
-          <div
-            style={{
-              marginTop: '20px',
-              padding: '12px 14px',
-              background: 'var(--oat)',
-              borderRadius: 'var(--radius-sm)',
-              fontSize: '0.84rem',
-              color: 'var(--mocha)',
-              border: '1px solid var(--border)',
-            }}
-          >
-            <strong style={{ display: 'block', marginBottom: '4px' }}>Demo Accounts:</strong>
-            <div><strong>Admin:</strong> <code>meem</code> &bull; <code>meem123</code></div>
-            <div><strong>Staff:</strong> <code>staff</code> &bull; <code>staff123</code></div>
-          </div>
-
           <p style={{ marginTop: '18px', textAlign: 'center', fontSize: '0.9rem', color: 'var(--muted)' }}>
             New customer? <Link to="/register" style={{ color: 'var(--latte)', fontWeight: 600 }}>Create an account</Link>
           </p>
