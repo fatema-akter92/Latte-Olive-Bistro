@@ -24,7 +24,7 @@ From browsing **34+ curated dishes across 10 culinary categories** (including au
 
 ## Screenshots
 
-| Home & Hero Showcase | Menu & Bangladeshi Specials |
+| Table booking Hero Showcase | Menu & Bangladeshi Specials |
 | :---: | :---: |
 | <img width="100%" alt="Home Page" src="https://github.com/user-attachments/assets/83445117-d0dc-49bc-8781-4673c19ecbbb" /> | <img width="100%" alt="Menu Page" src="https://github.com/user-attachments/assets/e8d6d944-b4cb-40bc-a115-b3f029007513" /> |
 
@@ -36,7 +36,7 @@ From browsing **34+ curated dishes across 10 culinary categories** (including au
 | :---: | :---: |
 | ![Reservations Page](screenshots/reservations.png) | ![Login Page](screenshots/login.png) |
 
-| Table Reservations & Special Occasions | Admin Dashboard & Operations |
+| Table Reservations & Special Occasions | Meno Details & Operations |
 | :---: | :---: |
 | <img width="100%" alt="Table Reservations" src="https://github.com/user-attachments/assets/8eca5d2c-10ca-4fca-bc75-0dfbb7d47c21" /> | <img width="100%" alt="Admin Dashboard" src="https://github.com/user-attachments/assets/b7658f8a-b954-41a1-a544-0912982459df" /> |
 
