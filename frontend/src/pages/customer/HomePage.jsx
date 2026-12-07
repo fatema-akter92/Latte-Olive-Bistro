@@ -9,17 +9,24 @@ export default function HomePage() {
   const [featured, setFeatured] = useState([]);
   const [categories, setCategories] = useState([]);
   const [availableTables, setAvailableTables] = useState(0);
+  const [loading, setLoading] = useState(true);
   const { addToCart } = useCart();
   const { user } = useAuth();
   const [toast, setToast] = useState('');
 
   useEffect(() => {
-    api.get('/foods/').then((res) => setFeatured(res.data.slice(0, 6))).catch(() => {});
-    api.get('/categories/').then((res) => setCategories(res.data)).catch(() => {});
-    api
-      .get('/tables/')
-      .then((res) => setAvailableTables(res.data.filter((t) => t.status === 'Available').length))
-      .catch(() => {});
+    Promise.all([
+      api.get('/foods/'),
+      api.get('/categories/'),
+      api.get('/tables/'),
+    ])
+      .then(([foodRes, catRes, tblRes]) => {
+        setFeatured(foodRes.data.slice(0, 9));
+        setCategories(catRes.data);
+        setAvailableTables(tblRes.data.filter((t) => t.status === 'Available').length);
+      })
+      .catch(() => {})
+      .finally(() => setLoading(false));
   }, []);
 
   const handleAdd = async (id, name) => {
@@ -125,19 +132,27 @@ export default function HomePage() {
             <h2>Explore Categories</h2>
             <Link to="/menu" style={{ color: 'var(--latte)', fontWeight: 600 }}>See full menu &rarr;</Link>
           </div>
-          <div className="grid-4">
-            {categories.map((cat) => (
-              <Link to={`/menu?category=${cat.id}`} key={cat.id} className="card card-hover">
-                <div className="card-body">
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                    <h3 style={{ fontSize: '1.05rem' }}>{cat.name}</h3>
-                    <span className="badge badge-olive">{cat.food_count}</span>
+          {loading ? (
+            <div className="card">
+              <div className="card-body" style={{ textAlign: 'center', color: 'var(--muted)' }}>
+                Loading fresh menu &amp; categories from kitchen server...
+              </div>
+            </div>
+          ) : (
+            <div className="grid-4">
+              {categories.map((cat) => (
+                <Link to={`/menu?category=${cat.id}`} key={cat.id} className="card card-hover">
+                  <div className="card-body">
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+                      <h3 style={{ fontSize: '1.05rem' }}>{cat.name}</h3>
+                      <span className="badge badge-olive">{cat.food_count}</span>
+                    </div>
+                    <p style={{ color: 'var(--muted)', fontSize: '0.84rem' }}>{cat.description}</p>
                   </div>
-                  <p style={{ color: 'var(--muted)', fontSize: '0.84rem' }}>{cat.description}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
+                </Link>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Chef's Featured Dishes */}
