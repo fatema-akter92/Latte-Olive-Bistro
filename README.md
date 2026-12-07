@@ -22,8 +22,12 @@ From browsing **34+ curated dishes across 10 culinary categories** (including au
 
 ---
 
-![alt text](image.png)
-![alt text](image-1.png)
+![alt text](image.png)  <img width="1910" height="876" alt="image" src="https://github.com/user-attachments/assets/83445117-d0dc-49bc-8781-4673c19ecbbb" />
+
+![alt text](image-1.png) <img width="1906" height="781" alt="image" src="https://github.com/user-attachments/assets/e8d6d944-b4cb-40bc-a115-b3f029007513" />
+<img width="1901" height="876" alt="image" src="https://github.com/user-attachments/assets/8eca5d2c-10ca-4fca-bc75-0dfbb7d47c21" /> <img width="1906" height="876" alt="image" src="https://github.com/user-attachments/assets/b7658f8a-b954-41a1-a544-0912982459df" />
+
+
 
 
 
