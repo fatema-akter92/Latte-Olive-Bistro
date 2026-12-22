@@ -121,17 +121,7 @@ export default function FoodDetailsPage() {
             </div>
 
             {/* Culinary Metadata */}
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(3, 1fr)',
-                gap: '10px',
-                padding: '14px',
-                background: 'var(--oat)',
-                borderRadius: '12px',
-                marginBottom: '24px',
-              }}
-            >
+            <div className="dish-meta-grid">
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.84rem' }}>
                 <Clock size={16} color="#A67C52" />
                 <div>

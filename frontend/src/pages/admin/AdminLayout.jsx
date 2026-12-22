@@ -35,17 +35,8 @@ export default function AdminLayout() {
   const links = isStaff ? STAFF_LINKS : ADMIN_LINKS;
 
   return (
-    <div style={{ display: 'flex', minHeight: 'calc(100vh - 74px)' }}>
-      <aside
-        style={{
-          width: '245px',
-          background: '#F3ECE1',
-          color: 'var(--mocha)',
-          borderRight: '1px solid var(--border)',
-          padding: '24px 14px',
-          flexShrink: 0,
-        }}
-      >
+    <div className="admin-shell">
+      <aside className="admin-sidebar">
         <div
           style={{
             fontSize: '0.74rem',
@@ -53,12 +44,12 @@ export default function AdminLayout() {
             textTransform: 'uppercase',
             letterSpacing: '1px',
             color: 'var(--muted)',
-            padding: '0 12px 12px',
+            padding: '0 10px 10px',
           }}
         >
           {isStaff ? 'Staff Kitchen Portal' : 'Restaurant Admin'}
         </div>
-        <nav style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+        <nav className="admin-nav">
           {links.map(({ to, label, icon: Icon, end }) => (
             <NavLink
               key={to}
@@ -67,24 +58,24 @@ export default function AdminLayout() {
               style={({ isActive }) => ({
                 display: 'flex',
                 alignItems: 'center',
-                gap: '10px',
-                padding: '10px 14px',
+                gap: '8px',
+                padding: '9px 13px',
                 borderRadius: '10px',
-                fontSize: '0.92rem',
+                fontSize: '0.88rem',
                 fontWeight: 600,
                 background: isActive ? '#A67C52' : 'transparent',
                 color: isActive ? '#FFFFFF' : '#4A3728',
                 transition: 'all 0.2s',
               })}
             >
-              <Icon size={17} />
-              {label}
+              <Icon size={16} />
+              <span>{label}</span>
             </NavLink>
           ))}
         </nav>
       </aside>
 
-      <main style={{ flex: 1, padding: '32px', overflowX: 'auto' }}>
+      <main className="admin-main">
         <Outlet />
       </main>
     </div>

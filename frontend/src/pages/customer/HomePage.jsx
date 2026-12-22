@@ -209,7 +209,7 @@ export default function HomePage() {
           </div>
 
           <div className="grid-2">
-            <div className="card card-hover" style={{ display: 'grid', gridTemplateColumns: '1fr 1.15fr', alignItems: 'stretch' }}>
+            <div className="card card-hover occasion-card-grid">
               <img
                 src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=700&q=80"
                 alt="Birthday Table Setup"
@@ -229,7 +229,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="card card-hover" style={{ display: 'grid', gridTemplateColumns: '1fr 1.15fr', alignItems: 'stretch' }}>
+            <div className="card card-hover occasion-card-grid">
               <img
                 src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=700&q=80"
                 alt="Anniversary Candlelight"
